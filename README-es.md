@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-retraction-watch-hero-en-dark.webp">
-  <img src="docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: un DOI comprobado contra Crossref — doi-exists pass, un aviso de retractación fail y una consulta de actualizaciones fallida reportada como skipped con el estado en unknown — con los seis estados y la línea de tiempo append-only a la derecha">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: un DOI comprobado contra Crossref — doi-exists pass, un aviso de retractación fail y una consulta de actualizaciones fallida reportada como skipped con el estado en unknown — con los seis estados y la línea de tiempo append-only a la derecha">
 </picture>
 
 # dsh-retraction-watch
@@ -27,8 +27,8 @@
 - `retraction_report(items)` → tabla Markdown + SARIF 2.1.0 (retractaciones/concerns = errores, correcciones = advertencias).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch estructura: un DOI se consulta mediante el registro de trabajo de Crossref y la consulta verificada filter=updates, los tipos update-to se reducen a un solo estado con precedencia de retractación, y cada observación se añade a una línea de tiempo, se guarda como instantánea REP inmutable y se renderiza como Markdown o SARIF; las etiquetas del diagrama son los nombres reales de herramientas, consultas y campos, así que los cinco idiomas usan la misma imagen">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch estructura: un DOI se consulta mediante el registro de trabajo de Crossref y la consulta verificada filter=updates, los tipos update-to se reducen a un solo estado con precedencia de retractación, y cada observación se añade a una línea de tiempo, se guarda como instantánea REP inmutable y se renderiza como Markdown o SARIF; las etiquetas del diagrama son los nombres reales de herramientas, consultas y campos, así que los cinco idiomas usan la misma imagen">
 </picture>
 
 *Estructura: consultar → derivar → registrar; `status` y `changed` son las dos salidas, y una consulta de avisos fallida es una comprobación `skipped` que deja el estado en `unknown` — nunca en `clear`. Las etiquetas dentro del diagrama son los nombres reales de herramientas, consultas y campos, así que la misma imagen sirve para los cinco idiomas.*
@@ -101,7 +101,7 @@ dsh --profile <name> --dump-config | grep dsh-retraction-watch
 
 ## Evaluación
 
-![dsh-retraction-watch evaluación: la suite de pruebas real de este checkout — 24 pruebas en 4 archivos pasan en mapeo de avisos, derivación de estado, runtime/línea de tiempo, herramientas y contrato de montaje](docs/assets/dsh-retraction-watch-demo.gif)
+![dsh-retraction-watch evaluación: la suite de pruebas real de este checkout — 24 pruebas en 4 archivos pasan en mapeo de avisos, derivación de estado, runtime/línea de tiempo, herramientas y contrato de montaje](https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-demo.gif)
 
 *Animado: la salida real de `pnpm exec vitest run --reporter=verbose` y la puerta del paquete (reejecutado el 2026-11-21; hoy la suite tiene 24 pruebas). Cada respuesta de Crossref de la suite está guionizada, así que la ejecución no hace ninguna llamada de red.*
 

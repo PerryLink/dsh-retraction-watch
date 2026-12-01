@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-retraction-watch-hero-en-dark.webp">
-  <img src="docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: um DOI conferido contra o Crossref — doi-exists pass, um aviso de retratação fail e uma consulta de atualizações que falhou reportada como skipped com o estado em unknown — com os seis estados e a linha do tempo append-only à direita">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: um DOI conferido contra o Crossref — doi-exists pass, um aviso de retratação fail e uma consulta de atualizações que falhou reportada como skipped com o estado em unknown — com os seis estados e a linha do tempo append-only à direita">
 </picture>
 
 # dsh-retraction-watch
@@ -27,8 +27,8 @@
 - `retraction_report(items)` → tabela Markdown + SARIF 2.1.0 (retratações/concerns = erros, correções = avisos).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch estrutura: um DOI é consultado pelo registro de trabalho do Crossref e pela consulta verificada filter=updates, os tipos update-to são reduzidos a um único estado com precedência de retratação, e cada observação é anexada a uma linha do tempo, guardada como instantâneo REP imutável e renderizada como Markdown ou SARIF; os rótulos do diagrama são os nomes reais de ferramentas, consultas e campos, então os cinco idiomas usam a mesma imagem">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch estrutura: um DOI é consultado pelo registro de trabalho do Crossref e pela consulta verificada filter=updates, os tipos update-to são reduzidos a um único estado com precedência de retratação, e cada observação é anexada a uma linha do tempo, guardada como instantâneo REP imutável e renderizada como Markdown ou SARIF; os rótulos do diagrama são os nomes reais de ferramentas, consultas e campos, então os cinco idiomas usam a mesma imagem">
 </picture>
 
 *Estrutura: consultar → derivar → registrar; `status` e `changed` são as duas saídas, e uma consulta de avisos que falhou é uma verificação `skipped` que deixa o estado em `unknown` — nunca em `clear`. Os rótulos dentro do diagrama são os nomes reais de ferramentas, consultas e campos, então a mesma imagem serve aos cinco idiomas.*
@@ -101,7 +101,7 @@ dsh --profile <name> --dump-config | grep dsh-retraction-watch
 
 ## Avaliação
 
-![dsh-retraction-watch avaliação: a suíte de testes real deste checkout — 24 testes em 4 arquivos passam em mapeamento de avisos, derivação de estado, runtime/linha do tempo, ferramentas e contrato de montagem](docs/assets/dsh-retraction-watch-demo.gif)
+![dsh-retraction-watch avaliação: a suíte de testes real deste checkout — 24 testes em 4 arquivos passam em mapeamento de avisos, derivação de estado, runtime/linha do tempo, ferramentas e contrato de montagem](https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-demo.gif)
 
 *Animado: a saída real de `pnpm exec vitest run --reporter=verbose` e o portão do pacote (reexecutado em 2026-11-21; hoje a suíte tem 24 testes). Cada resposta do Crossref na suíte é roteirizada, então a execução não faz nenhuma chamada de rede.*
 

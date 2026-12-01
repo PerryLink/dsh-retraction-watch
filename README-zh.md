@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-retraction-watch-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-retraction-watch-hero-zh-light.webp" width="100%" alt="dsh-retraction-watch 配图：一个 DOI 在 Crossref 上逐项检查——doi-exists pass、撤稿通知 fail、更新查询失败记 skipped 且状态保持 unknown；右侧是六种状态与追加式时间线">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-zh-light.webp" width="100%" alt="dsh-retraction-watch 配图：一个 DOI 在 Crossref 上逐项检查——doi-exists pass、撤稿通知 fail、更新查询失败记 skipped 且状态保持 unknown；右侧是六种状态与追加式时间线">
 </picture>
 
 # dsh-retraction-watch
@@ -27,8 +27,8 @@
 - `retraction_report(items)` → Markdown 表格 + SARIF 2.1.0（撤稿/关注 = error，更正 = warning）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch 结构图：一个 DOI 经 Crossref 工作记录与已实测的 filter=updates 查询解析，把 update-to 类型按撤稿优先归并为单一状态，每次观察都追加到时间线、存成不可变 REP 快照，并渲染为 Markdown 或 SARIF；图内是真实的工具名、查询与字段名，五语共用同一张图">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch 结构图：一个 DOI 经 Crossref 工作记录与已实测的 filter=updates 查询解析，把 update-to 类型按撤稿优先归并为单一状态，每次观察都追加到时间线、存成不可变 REP 快照，并渲染为 Markdown 或 SARIF；图内是真实的工具名、查询与字段名，五语共用同一张图">
 </picture>
 
 *结构：查询 → 推导 → 记录；`status` 与 `changed` 是两条输出，更新查询失败记为 `skipped` 检查、状态保持 `unknown`，绝不会变成 `clear`。图内只有工具名、查询与字段名，五语共用同一张结构图。*
@@ -101,7 +101,7 @@ dsh --profile <name> --dump-config | grep dsh-retraction-watch
 
 ## 评测
 
-![dsh-retraction-watch 评测：本 checkout 里真实跑通的测试套件 —— 4 个文件 24 条测试全过，覆盖通知类型映射、状态推导、运行时/时间线、工具与挂载契约](docs/assets/dsh-retraction-watch-demo.gif)
+![dsh-retraction-watch 评测：本 checkout 里真实跑通的测试套件 —— 4 个文件 24 条测试全过，覆盖通知类型映射、状态推导、运行时/时间线、工具与挂载契约](https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-demo.gif)
 
 *动图是真实的 `pnpm exec vitest run --reporter=verbose` 输出与包门禁（2026-11-21 复跑；当前套件共 24 条测试）。套件里每个 Crossref 回答都用脚本替身，整次运行不联网。*
 
