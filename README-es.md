@@ -103,6 +103,8 @@ dsh --profile <name> --dump-config | grep dsh-retraction-watch
 
 ![dsh-retraction-watch evaluación: la suite de pruebas real de este checkout — 24 pruebas en 4 archivos pasan en mapeo de avisos, derivación de estado, runtime/línea de tiempo, herramientas y contrato de montaje](https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-demo.gif)
 
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
+
 *Animado: la salida real de `pnpm exec vitest run --reporter=verbose` y la puerta del paquete (reejecutado el 2026-11-21; hoy la suite tiene 24 pruebas). Cada respuesta de Crossref de la suite está guionizada, así que la ejecución no hace ninguna llamada de red.*
 
 **24 pruebas** en cuatro archivos: mapeo de tipos de actualización, filtrado de avisos, precedencia del estado agregado, construcción de comprobaciones (clear / retracted / unknown / fallo de red), runtime (retractación, clear con advertencia, 404 → unknown, consulta de actualizaciones fallida → unknown, corrección, DOI inválido, re-comprobación sin conflicto de evidencia, sin caché de un 5xx transitorio, contacto del polite pool fuera de la evidencia guardada), detección de cambios en la línea de tiempo a lo largo de tres ejecuciones (la primera observación no es un cambio), aislamiento por elemento en el lote, límite del lote, esquemas/renderizadores de herramientas, contrato del paquete.

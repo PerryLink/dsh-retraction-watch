@@ -7,7 +7,7 @@
 
 # dsh-retraction-watch
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **Has anything been published against the papers you cite?**
 
@@ -104,6 +104,8 @@ dsh --profile <name> --dump-config | grep dsh-retraction-watch
 ## Evaluation
 
 ![dsh-retraction-watch evaluation: the real test suite in this checkout — 24 tests in 4 files pass across notice mapping, status derivation, runtime/timeline, tools and the mount contract](https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm exec vitest run --reporter=verbose` output and the package gate (re-run 2026-11-21; the suite has 24 tests today). Every Crossref answer in the suite is scripted, so the run makes no network call.*
 
