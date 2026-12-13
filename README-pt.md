@@ -6,6 +6,8 @@
 
 # dsh-retraction-watch
 
+Versão atual `0.1.11`.
+
 **Já foi publicado algo contra os artigos que você cita?**
 
 *Registros de trabalho do Crossref + a consulta `filter=updates:<doi>` verificada, um estado por DOI, uma linha do tempo append-only que mostra mudanças e evidência REP que você pode reler. `clear` significa que não há aviso registrado — nunca "este artigo é válido".*

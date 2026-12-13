@@ -6,7 +6,7 @@
 
 # dsh-retraction-watch
 
-当前版本 `0.1.11`。
+Current version `0.1.11`.
 
 **Has anything been published against the papers you cite?**
 

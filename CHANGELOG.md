@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: fix the version line in `README.md` — the English edition carried the Chinese sentence — and add the version line to the Chinese, Spanish, Portuguese and Hindi READMEs (`0.1.11`). No code/API change.
+
 ## [0.1.11] - 2026-12-13
 
 ### Changed
