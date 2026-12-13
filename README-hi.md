@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: Crossref के सामने जाँचा गया एक DOI — doi-exists pass, रिट्रैक्शन नोटिस fail, और विफल अपडेट क्वेरी skipped के रूप में दर्ज जिसमें स्टेटस unknown रहता है — दाईं ओर छह स्टेटस और append-only टाइमलाइन के साथ">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-retraction-watch का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में retraction_report कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और retraction स्थिति जाँच और रिपोर्ट (retracted — Crossref सूचना 10.5555/n.1 उस DOI की ओर इशारा करती है; retraction_report Markdown तालिका और SARIF 2.1.0 बनाता है और दोहराता है कि `clear` का अर्थ केवल यह है कि कोई पंजीकृत सूचना नहीं)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>retraction_report</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `test/tools.spec.ts` के इनलाइन ऑफ़लाइन Crossref fixtures (DOI 10.5555/cited.2020.001, retraction सूचना 10.5555/n.1) है और आउटपुट retraction स्थिति जाँच और रिपोर्ट (retracted — Crossref सूचना 10.5555/n.1 उस DOI की ओर इशारा करती है; retraction_report Markdown तालिका और SARIF 2.1.0 बनाता है और दोहराता है कि `clear` का अर्थ केवल यह है कि कोई पंजीकृत सूचना नहीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-retraction-watch
 
@@ -32,6 +31,8 @@
 </picture>
 
 *संरचना: देखना → निकालना → दर्ज करना; `status` और `changed` दो आउटपुट हैं, और विफल नोटिस क्वेरी एक `skipped` जाँच है जो स्टेटस को `unknown` ही रखती है — कभी `clear` नहीं। आरेख के अंदर के लेबल असली टूल, क्वेरी और फ़ील्ड नाम हैं, इसलिए वही चित्र पाँचों भाषाओं के काम आता है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png`: `retraction_report` रिपॉज़िटरी के `test/tools.spec.ts` के इनलाइन ऑफ़लाइन Crossref fixtures (DOI 10.5555/cited.2020.001, retraction सूचना 10.5555/n.1) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## प्रोवाइडर क्षमता सत्यापित (अनुमान नहीं)
 

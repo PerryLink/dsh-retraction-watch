@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: a DOI checked against Crossref — doi-exists pass, a retraction notice fail, and a failed update query reported as skipped with the status left unknown — with the six statuses and the append-only timeline on the right">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-retraction-watch real tool-result card: the retraction_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>retraction_report</code> tool result — the input is the repo's inline offline Crossref fixtures from `test/tools.spec.ts` (DOI 10.5555/cited.2020.001, retraction notice 10.5555/n.1, scripted responses) and the output is the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-retraction-watch
 
-当前版本 `0.1.9`。
+当前版本 `0.1.11`。
 
 **Has anything been published against the papers you cite?**
 
@@ -34,6 +33,8 @@
 </picture>
 
 *Structure: lookup → derive → record; `status` and `changed` are the two outputs, and a failed notice query is a `skipped` check that leaves the status `unknown` — never `clear`. The token labels inside the diagram are the real tool, query and field names, so the same picture serves all five languages.*
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png`: `retraction_report` was run for real on the repo's inline offline Crossref fixtures from `test/tools.spec.ts` (DOI 10.5555/cited.2020.001, retraction notice 10.5555/n.1, scripted responses) (locally executing `tool.execute()` + `tool.output.render()`; inputs and provider answers come from the repo's test fixtures or bundled resources, and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ## Verified provider capability (not guessed)
 

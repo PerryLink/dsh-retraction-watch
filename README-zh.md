@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-zh-light.webp" width="100%" alt="dsh-retraction-watch 配图：一个 DOI 在 Crossref 上逐项检查——doi-exists pass、撤稿通知 fail、更新查询失败记 skipped 且状态保持 unknown；右侧是六种状态与追加式时间线">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-retraction-watch 真实工具结果卡片：DeepSeek Harness Web UI 中 retraction_report 工具调用展开后的输入参数与工具真实返回的撤稿状态核查与报告（retracted：Crossref 撤稿通知 10.5555/n.1 指向该 DOI；retraction_report 渲染 Markdown 表格与 SARIF 2.1.0，并重申 `clear` 只表示没有登记在册的通知）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>retraction_report</code> 工具结果的真实渲染——输入为仓内 `test/tools.spec.ts` 的内联离线 Crossref 夹具（DOI 10.5555/cited.2020.001，撤稿通知 10.5555/n.1），输出是工具真实返回的撤稿状态核查与报告（retracted：Crossref 撤稿通知 10.5555/n.1 指向该 DOI；retraction_report 渲染 Markdown 表格与 SARIF 2.1.0，并重申 `clear` 只表示没有登记在册的通知）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-retraction-watch
 
@@ -32,6 +31,8 @@
 </picture>
 
 *结构：查询 → 推导 → 记录；`status` 与 `changed` 是两条输出，更新查询失败记为 `skipped` 检查、状态保持 `unknown`，绝不会变成 `clear`。图内只有工具名、查询与字段名，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png`：`retraction_report` 在仓内 `test/tools.spec.ts` 的内联离线 Crossref 夹具（DOI 10.5555/cited.2020.001，撤稿通知 10.5555/n.1）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 已验证的数据源能力（不是猜的）
 

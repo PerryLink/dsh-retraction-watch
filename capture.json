@@ -1,0 +1,62 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-retraction-watch",
+  "storyboard": [
+    "$ pnpm test",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm test",
+    "pnpm run check"
+  ],
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:24:08.005Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-retraction-watch-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-z/toolview-retraction-watch-20261213/session.v4.jsonl",
+      "tool": "retraction_report",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-z/spec-dsh-retraction-watch.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-z/scripts/capture-real.mjs <token-url-file> toolview-retraction-watch-20261213 retraction_report docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "Tool inputs are the repo's inline offline Crossref fixtures from test/tools.spec.ts: retraction_check queries a scripted client (work record + filter=updates, no network), and retraction_report consumes the real items returned by that check. Both outputs are the tools' real render() text.",
+      "selectors": {
+        "tool_card": "[data-tool=\"retraction_report\"]",
+        "card_state_ok": "[data-tool=\"retraction_report\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"retraction_report\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 2 real tool calls (retraction_check -> retraction_report); the capture targets the single [data-tool=\"retraction_report\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"retraction_report\" and the real input (\"status\": \"retracted\", notice \"doi\": \"10.5555/n.1\")",
+        "output section is the tool's real render() text: \"# Retraction watch\" with the table row \"| 10.5555/cited.2020.001 | retracted | no | retraction: 10.5555/n.1 |\" and the clear-means-no-notice caveat",
+        "the same fixture session carries the real retraction_check output (\"retraction_check: 10.5555/cited.2020.001 → retracted\")",
+        "input construction recorded: the provider answers are the repo's inline offline test fixtures; no network",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "55aa16dd29304c275bdff15f317e005b26816c45ee786b95485ef11d59d40fd5",
+      "image_bytes": 108076,
+      "session_fixture_sha256": "92e7a22ee07d7e16ccfa38ea4c24fa13ba658058917d7a119d90f83da71a7c39",
+      "spec_sha256": "59e2d40010cabbe8b33101d2bbc55c254090171b71e8c7759d4cfce998a58ca1",
+      "alt": "dsh-retraction-watch real tool-result card: the retraction_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>retraction_report</code> tool result — the input is the repo's inline offline Crossref fixtures from `test/tools.spec.ts` (DOI 10.5555/cited.2020.001, retraction notice 10.5555/n.1, scripted responses) and the output is the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png"
+}

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `retraction_check` + `retraction_report` output on the repo's inline offline Crossref fixtures: DOI 10.5555/cited.2020.001 is retracted (notice 10.5555/n.1) and the report renders the Markdown table plus SARIF 2.1.0 with the clear-means-no-notice caveat. `capture.json` (new) and `screenshots.json` (new) record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus how the input was constructed (inline offline test fixtures; no network). README version line synced to 0.1.11; `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.1.10] - 2026-12-13
 
 ### Changed

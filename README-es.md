@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-hero-en-light.webp" width="100%" alt="dsh-retraction-watch: un DOI comprobado contra Crossref — doi-exists pass, un aviso de retractación fail y una consulta de actualizaciones fallida reportada como skipped con el estado en unknown — con los seis estados y la línea de tiempo append-only a la derecha">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-retraction-watch: la llamada retraction_report expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el comprobación de estado de retractación e informe (retracted — el aviso de Crossref 10.5555/n.1 apunta a ese DOI; retraction_report genera la tabla Markdown y SARIF 2.1.0 y recuerda que `clear` solo significa que no hay ningún aviso registrado)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>retraction_report</code> — la entrada es los fixtures offline de Crossref en línea de `test/tools.spec.ts` del repositorio (DOI 10.5555/cited.2020.001, aviso de retractación 10.5555/n.1) y la salida es comprobación de estado de retractación e informe (retracted — el aviso de Crossref 10.5555/n.1 apunta a ese DOI; retraction_report genera la tabla Markdown y SARIF 2.1.0 y recuerda que `clear` solo significa que no hay ningún aviso registrado). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-retraction-watch
 
@@ -32,6 +31,8 @@
 </picture>
 
 *Estructura: consultar → derivar → registrar; `status` y `changed` son las dos salidas, y una consulta de avisos fallida es una comprobación `skipped` que deja el estado en `unknown` — nunca en `clear`. Las etiquetas dentro del diagrama son los nombres reales de herramientas, consultas y campos, así que la misma imagen sirve para los cinco idiomas.*
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png`: `retraction_report` se ejecutó de verdad sobre los fixtures offline de Crossref en línea de `test/tools.spec.ts` del repositorio (DOI 10.5555/cited.2020.001, aviso de retractación 10.5555/n.1) (ejecución local de `tool.execute()` + `tool.output.render()`; las entradas y respuestas de los proveedores vienen de fixtures del repositorio o recursos incluidos, y la construcción de la entrada está registrada en el `capture.json` contiguo); su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 ## Capacidad del proveedor verificada (no supuesta)
 
