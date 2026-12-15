@@ -94,7 +94,7 @@ describe('check', () => {
     })
     const result = await runtime(client).check(DOI)
     expect(result.status).toBe('unknown')
-    expect(result.checks.find(check => check.check === 'source-status')?.status).toBe('skipped')
+    expect(result.checks.find(check => check.check === 'source-status')?.status).toBe('warn')
     expect(result.checks.some(check => check.check === 'retraction')).toBe(false)
   })
 

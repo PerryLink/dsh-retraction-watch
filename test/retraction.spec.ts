@@ -4,7 +4,9 @@
  */
 
 import { describe, expect, it } from 'vitest'
+import { evidenceStatusOf } from '@perrylink/dsh-research-core'
 import { checksOf, noticeKindOf, noticesFromList, noticeTargets, statusOf } from '../src/retraction.ts'
+import { normalizeDoi } from '../src/runtime.ts'
 
 const DOI = '10.5555/cited.2020.001'
 const NOTICE_DOI = '10.5555/notice.2021.001'
@@ -19,6 +21,9 @@ describe('notice kinds', () => {
 })
 
 describe('parsing', () => {
+  it('normalizes DOI case after stripping resolver URLs', () => {
+    expect(normalizeDoi('https://doi.org/10.5555/ABC.def')).toBe('10.5555/abc.def')
+  })
   it('keeps only notices that update the requested DOI', () => {
     const body = JSON.stringify({
       message: {
@@ -64,10 +69,26 @@ describe('status', () => {
     expect(unknown.some(check => check.check === 'retraction')).toBe(false)
   })
 
-  it('marks a failed notice query as skipped and emits no retraction verdict', () => {
+  it('marks a failed notice query as a warning and emits no retraction verdict', () => {
     const checks = checksOf({ doi: DOI, exists: true, status: 'unknown', notices: [], isNotice: false, networkError: 'timed out' })
     expect(checks.some(check => check.check === 'retraction')).toBe(false)
-    expect(checks.find(check => check.check === 'source-status')?.status).toBe('skipped')
+    expect(checks.find(check => check.check === 'source-status')?.status).toBe('warn')
     expect(checks.find(check => check.check === 'source-status')?.code).toBe('network_error')
+    // The unknown status must not be recorded as an ok evidence item.
+    expect(evidenceStatusOf({ checks } as never)).toBe('warn')
+  })
+
+  it('does not report not_found when the work lookup itself failed', () => {
+    const checks = checksOf({
+      doi: DOI,
+      exists: false,
+      status: 'unknown',
+      notices: [],
+      isNotice: false,
+      workLookupError: 'timed out',
+    })
+    expect(checks.some(check => check.code === 'not_found')).toBe(false)
+    expect(checks.find(check => check.check === 'doi-exists')?.status).toBe('skipped')
+    expect(checks.find(check => check.check === 'doi-exists')?.code).toBe('network_error')
   })
 })

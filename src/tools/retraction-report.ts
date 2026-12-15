@@ -9,6 +9,17 @@ import type { WatchItem } from '../runtime.ts'
 import { VERSION } from '../version.ts'
 import { ERROR_SCHEMA } from './shared.ts'
 
+function isWatchItem(value: unknown): value is WatchItem {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false
+  const item = value as Record<string, unknown>
+  if (typeof item['doi'] !== 'string' || typeof item['status'] !== 'string' || typeof item['changed'] !== 'boolean') return false
+  if (!Array.isArray(item['notices'])) return false
+  return item['notices'].every(notice =>
+    notice !== null && typeof notice === 'object' && !Array.isArray(notice)
+    && typeof (notice as Record<string, unknown>)['doi'] === 'string'
+    && typeof (notice as Record<string, unknown>)['kind'] === 'string')
+}
+
 const OUTPUT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -46,6 +57,9 @@ export function makeRetractionReportTool() {
     async execute(args: unknown) {
       const request = args as { items?: WatchItem[] }
       const items = Array.isArray(request.items) ? request.items : []
+      if (!items.every(isWatchItem)) {
+        return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'items must be retraction_watch results with doi, status, changed and notices' } }
+      }
       return { ok: true as const, markdown: renderWatchMarkdown(items), sarif: renderWatchSarif(items, VERSION) as never }
     },
   })

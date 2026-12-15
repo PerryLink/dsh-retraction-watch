@@ -89,6 +89,15 @@ describe('tools', () => {
     expect(value.sarif.version).toBe('2.1.0')
     expect(value.sarif.runs[0]?.results.length).toBe(1)
   })
+
+  it('retraction_report rejects malformed items instead of throwing', async () => {
+    const value = (await makeRetractionReportTool().execute({ items: [{ doi: '10.5555/x' }] }, EXEC)) as {
+      ok: false
+      error: { code: string }
+    }
+    expect(value.ok).toBe(false)
+    expect(value.error.code).toBe('INVALID_INPUT')
+  })
 })
 
 describe('package', () => {

@@ -113,25 +113,38 @@ export function checksOf(input: {
   notices: readonly Notice[]
   isNotice: boolean
   networkError?: string
+  /** The work lookup itself failed, so even the DOI's existence is unknown. */
+  workLookupError?: string
 }): CheckResult[] {
   const subject = input.doi
   const digest = (key: string, status: string): string => `chk-${key}-${stableId('chk', [subject, key, status]).slice(-6)}`
   const checks: CheckResult[] = []
-  checks.push({
-    checkId: digest('exists', input.exists ? 'pass' : 'skipped'),
-    check: 'doi-exists',
-    status: input.exists ? 'pass' : 'skipped',
-    ...(input.exists ? {} : { code: 'not_found' as const }),
-    severity: input.exists ? 'info' : 'warning',
-    detail: input.exists
-      ? 'Crossref returned the work record'
-      : 'Crossref has no record for this DOI; not_found is not evidence of fabrication and not evidence of cleanliness',
-  })
+  if (input.workLookupError !== undefined) {
+    checks.push({
+      checkId: digest('exists', 'skipped'),
+      check: 'doi-exists',
+      status: 'skipped',
+      code: 'network_error',
+      severity: 'warning',
+      detail: `the Crossref work lookup failed: ${input.workLookupError}; existence stays unknown`,
+    })
+  } else {
+    checks.push({
+      checkId: digest('exists', input.exists ? 'pass' : 'skipped'),
+      check: 'doi-exists',
+      status: input.exists ? 'pass' : 'skipped',
+      ...(input.exists ? {} : { code: 'not_found' as const }),
+      severity: input.exists ? 'info' : 'warning',
+      detail: input.exists
+        ? 'Crossref returned the work record'
+        : 'Crossref has no record for this DOI; not_found is not evidence of fabrication and not evidence of cleanliness',
+    })
+  }
   if (input.networkError !== undefined) {
     checks.push({
-      checkId: digest('source-status', 'skipped'),
+      checkId: digest('source-status', 'warn'),
       check: 'source-status',
-      status: 'skipped',
+      status: 'warn',
       code: 'network_error',
       severity: 'warning',
       detail: `the update-notice query failed: ${input.networkError}; the status stays unknown`,

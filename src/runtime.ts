@@ -109,7 +109,7 @@ function withoutContact(url: string): string {
 export function normalizeDoi(doi: string): string {
   const stripped = doi.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//iu, '')
   if (!DOI_PATTERN.test(stripped)) throw new WatchError('INVALID_DOI', `not a DOI: ${doi}`)
-  return stripped
+  return stripped.toLowerCase()
 }
 
 /** Read a JSONL file, tolerating absence. */
@@ -257,7 +257,7 @@ export class RetractionWatchRuntime {
           status: 'unknown',
           isNotice: false,
           notices: [],
-          checks: checksOf({ doi: normalized, exists: false, status: 'unknown', notices: [], isNotice: false, networkError: error.message }),
+          checks: checksOf({ doi: normalized, exists: false, status: 'unknown', notices: [], isNotice: false, workLookupError: error.message }),
           snapshots: [],
           warnings: [`the Crossref work lookup failed (${error.code}); status stays unknown`],
           changed: previousStatus !== undefined && previousStatus !== 'unknown',
