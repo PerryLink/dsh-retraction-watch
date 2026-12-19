@@ -43,6 +43,11 @@ export { renderWatchMarkdown, renderWatchSarif } from './report.ts'
 export { makeRetractionCheckTool } from './tools/retraction-check.ts'
 export { makeRetractionWatchTool } from './tools/retraction-watch.ts'
 export { makeRetractionReportTool } from './tools/retraction-report.ts'
+export {
+  DEFAULT_RETRACTION_DB_MAX_AGE_DAYS,
+  checkRetractionDbFreshness,
+} from './v2-db-freshness.ts'
+export type { RetractionDbFreshness } from './v2-db-freshness.ts'
 
 /**
  * Mount the three tools.
