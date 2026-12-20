@@ -6,7 +6,7 @@
 
 # dsh-retraction-watch
 
-Versión actual `0.1.13`.
+Versión actual `0.1.14`.
 
 **¿Se ha publicado algo contra los artículos que citas?**
 
