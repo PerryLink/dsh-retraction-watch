@@ -1,6 +1,6 @@
 {
   "name": "dsh-retraction-watch",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Retraction and correction monitoring for DeepSeek Harness: Crossref work/update queries, per-DOI status (retracted/concern/corrected/notice/clear/unknown), append-only change timeline, REP v1 snapshots and SARIF output. clear means no notice, not proof of validity.",
   "author": "PerryLink contributors",
   "repository": {
