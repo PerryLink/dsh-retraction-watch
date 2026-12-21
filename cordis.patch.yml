@@ -4,7 +4,7 @@
 # profile load loudly. Only Crossref is contacted, over HTTPS, with an explicit
 # timeout and per-host interval.
 - insert:
-    - id: dsh-retraction-watch
+    - id: perrylink-retraction-watch
       name: dsh-retraction-watch
       config:
         enabled: true
