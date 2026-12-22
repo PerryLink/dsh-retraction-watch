@@ -15,7 +15,7 @@
  * @module dsh-retraction-watch/retraction
  */
 
-import { stableId, type CheckResult } from '@perrylink/dsh-research-core'
+import { stableId, type CheckResult } from 'dsh-research-core'
 
 /** Notice kinds recognized by Crossref's `update-to.type`. */
 export type NoticeKind = 'retraction' | 'correction' | 'expression_of_concern' | 'other'

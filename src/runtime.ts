@@ -22,7 +22,7 @@ import {
   type HashRef,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { ALLOWED_HOSTS, createHttpClient, WatchNetworkError, type HttpClient } from './http.ts'
 import { checksOf, noticesFromList, noticeTargets, statusOf, warningsOf, type Notice, type RetractionCheck, type RetractionStatus } from './retraction.ts'

@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { evidenceStatusOf } from '@perrylink/dsh-research-core'
+import { evidenceStatusOf } from 'dsh-research-core'
 import { checksOf, noticeKindOf, noticesFromList, noticeTargets, statusOf } from '../src/retraction.ts'
 import { normalizeDoi } from '../src/runtime.ts'
 
