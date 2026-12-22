@@ -1,246 +1,113 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png" width="100%" alt="dsh-retraction-watch real tool-result card: the retraction_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice)">
-
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>retraction_report</code> tool result — the input is the repo's inline offline Crossref fixtures from `test/tools.spec.ts` (DOI 10.5555/cited.2020.001, retraction notice 10.5555/n.1, scripted responses) and the output is the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
-
 # dsh-retraction-watch
 
-Current version `0.1.16`.
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-**Has anything been published against the papers you cite?**
+English | [简体中文](README-zh.md)
 
-*Crossref work records + the verified `filter=updates:<doi>` query, a per-DOI status, an append-only timeline that shows changes, and REP evidence you can re-read. `clear` means no registered notice — never "this paper is valid".*
+**Check DOIs for retractions, expressions of concern, and corrections via Crossref, track status changes over time, and export Markdown or SARIF reports.**
 
-[简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+![dsh-retraction-watch tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png)
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · Zero runtime dependencies
+<!-- /automd:compat -->
 
-</div>
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**3,845**（2026-11-08 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-retraction-watch)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
 
----
+## Overview
 
-## What it does
+`dsh-retraction-watch` checks individual DOIs or batches of references against official Crossref update metadata to surface retractions, expressions of concern, corrections, and related editorial notices. Every check emits REP evidence items, records append-only timeline snapshots so later status flips (such as `clear -> retracted`) are detected automatically, and exports audit results as Markdown tables or SARIF 2.1.0 for CI pipelines.
 
-- `retraction_check(doi)` → `retracted` / `concern` / `corrected` / `notice` / `clear` / `unknown`, with the notice DOIs and a REP evidence record holding both Crossref responses.
-- `retraction_watch(dois)` → the same for a bibliography, with **change detection**: the timeline records every observed status, so "clear → retracted" is reported as a change.
-- `retraction_report(items)` → Markdown table + SARIF 2.1.0 (retractions/concerns = errors, corrections = warnings).
+## Quick Start
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-flow-v5-light.svg" width="100%" alt="dsh-retraction-watch structure: a DOI is looked up through the Crossref work record and the verified filter=updates query, the update-to types are reduced to one status with retraction precedence, and every observation is appended to a timeline, stored as an immutable REP snapshot and rendered as Markdown or SARIF; the tokens in the diagram are the real tool, query and field names, so all five languages use the same picture">
-</picture>
+Install the plugin alongside `dsh-research-core`:
 
-*Structure: lookup → derive → record; `status` and `changed` are the two outputs, and a failed notice query is a `skipped` check that leaves the status `unknown` — never `clear`. The token labels inside the diagram are the real tool, query and field names, so the same picture serves all five languages.*
-
-The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png`: `retraction_report` was run for real on the repo's inline offline Crossref fixtures from `test/tools.spec.ts` (DOI 10.5555/cited.2020.001, retraction notice 10.5555/n.1, scripted responses) (locally executing `tool.execute()` + `tool.output.render()`; inputs and provider answers come from the repo's test fixtures or bundled resources, and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
-
-## Verified provider capability (not guessed)
-
-| Query | Result |
-|---|---|
-| `GET /works/{doi}` | the cited work; if it carries `update-to`, the DOI *is* a notice |
-| `GET /works?filter=updates:{doi}` | works that update this DOI — **verified live, HTTP 200** (2026-11-08) |
-| `GET /works?filter=update-to:{doi}` | **does not exist**, HTTP 400 |
-| `filter=relation.type:is-retracted-by` | **not a valid relation type**, HTTP 400 |
-
-The plugin only uses the two working queries. When the update query fails it reports `unknown` and a `skipped` check — never `clear`.
-
-## Status meanings
-
-| Status | Meaning |
-|---|---|
-| `retracted` | a retraction notice points at this DOI |
-| `concern` | an expression of concern points at it |
-| `corrected` | a correction notice points at it |
-| `notice` | an update notice of another type points at it |
-| `clear` | Crossref has **no registered** update notice |
-| `unknown` | the DOI is not in Crossref, or the lookup failed |
-
-`clear` is absence of evidence, not evidence of validity: Crossref notices can lag publication, and Retraction Watch coverage is **not** queried in v0.1. `unknown` is never collapsed into `clear`.
-
-## What it does not do
-
-- **No Retraction Watch ingestion** (licence/coverage to be checked before that step).
-- **No quality judgement**: a correction does not make a paper wrong, and a retraction's reasons are not evaluated.
-- **No scraping** beyond the two Crossref queries; no CNKI, no Sci-Hub.
-- **No scheduled runner**: the timeline is updated whenever the tool is called; scheduling belongs to the host (`dsh-jobs`) or the user.
-
-## Compatibility & install
-
-| | |
-|---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verified 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
-| Node | `^22.19.0 \|\| >=24.9.0` (tested `24.22.1`), ESM only |
-| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
-| Runtime dependencies | **zero** |
-
-```sh
+```bash
 dsh plugin --profile <name> add dsh-research-core dsh-retraction-watch
-dsh --profile <name> --dump-config | grep dsh-retraction-watch
 ```
+
+Configure the plugin (adding a `mailto` contact is recommended for Crossref's polite pool):
+
+```yaml
+plugins:
+  "dsh-retraction-watch":
+    enabled: true
+    root: ".retraction-watch"
+    mailto: "research@example.org"
+```
+
+Run `retraction_check` on a single DOI, `retraction_watch` on a manuscript's reference list, or `retraction_report` to generate a Markdown or SARIF 2.1.0 report.
+
+## Core Capabilities
+
+- **Single-DOI status audit (`retraction_check`)**: Classifies a DOI as `retracted`, `concern`, `corrected`, `notice`, `clear`, or `unknown`, returning linked notice DOIs and REP evidence objects.
+- **Batch monitoring with timeline diffing (`retraction_watch`)**: Checks up to `maxBatch` DOIs concurrently (throttled by `minIntervalMs` and `batchConcurrency`), appends results to an append-only timeline, and highlights status transitions such as `clear -> retracted`.
+- **CI-ready reporting (`retraction_report`)**: Exports check results as a readable Markdown table or a SARIF 2.1.0 log for automated manuscript checks.
+- **Conservative failure semantics**: A `clear` verdict strictly means no Crossref notice is currently registered (never proof of validity); if the Crossref updates query fails, the status degrades to `unknown` with a `skipped` check rather than a false `clear`.
+
+## How It Works
+
+![dsh-retraction-watch Crossref verification and timeline workflow](docs/assets/dsh-retraction-watch-flow-v5-light.svg)
+
+For each DOI, the plugin queries two HTTPS endpoints on `api.crossref.org`: `GET /works/{doi}` for record metadata and `GET /works?filter=updates:{doi}` for cross-referenced retraction, concern, or correction notices. Responses are cached locally for `cacheTtlMs` (default 7 days) under `.retraction-watch`, rate-limited by `minIntervalMs`, and appended to a local timeline log so subsequent `retraction_watch` runs detect newly issued notices.
+
+## Commands, Tools & UI
+
+| Tool | Purpose | Key Output |
+|---|---|---|
+| `retraction_check` | Check one DOI against Crossref metadata and update notices | Status (`retracted`/`concern`/`corrected`/`notice`/`clear`/`unknown`), notice DOIs, REP evidence |
+| `retraction_watch` | Batch-check DOIs and compare against prior timeline snapshots | Per-DOI status, detected status transitions (e.g. `clear -> retracted`) |
+| `retraction_report` | Format retraction check items for review or CI | Markdown summary table + SARIF 2.1.0 report |
 
 ## Configuration
 
-| Key | Default | Meaning |
-|---|---|---|
-| `enabled` | `true` | `false` mounts nothing |
-| `root` | `.retraction-watch` | store, cache, timeline and records root |
-| `userAgent` | `dsh-retraction-watch/0.1.0 (…)` | sent to Crossref |
-| `mailto` | — | Crossref polite-pool contact (optional) |
-| `timeoutMs` | `15000` | per-request deadline |
-| `minIntervalMs` | `150` | per-host interval |
-| `retries` / `maxRedirects` | `1` / `3` | bounded retry and redirect budget |
-| `cacheTtlMs` | `604800000` | response cache (7 days; `fresh` bypasses) |
-| `maxBatch` / `batchConcurrency` | `50` / `3` | `retraction_watch` bounds |
+Configurable parameters include `enabled`, `root` (`.retraction-watch`), `userAgent`, `mailto`, `timeoutMs` (`15000`), `minIntervalMs` (`150`), `retries` (`1`), `maxRedirects` (`3`), `cacheTtlMs` (`604800000`), `maxBatch` (`50`), and `batchConcurrency` (`3`). See [docs/configuration.md](docs/configuration.md) for the full parameter reference.
 
-## Security boundaries
+## Security Boundaries, Permissions & Known Limitations
 
-- HTTPS only, exact-host allowlist (`api.crossref.org`), no credentials in URLs, no custom ports.
-- Redirects are followed manually and **each hop is re-validated** against the allowlist.
-- Responses are stored as immutable snapshots; the evidence records URLs, never secrets.
-- Cached responses are best-effort: a cache failure is a miss, never a check result.
+- **Restricted outbound allowlist**: Outbound network traffic is limited strictly to HTTPS requests against `api.crossref.org` (`GET /works/{doi}` and `GET /works?filter=updates:{doi}`), bounded by `timeoutMs`, `retries`, and `maxRedirects`.
+- **No proof of validity**: `clear` indicates only that Crossref has no registered retraction, concern, or correction notice for the DOI; notices not yet deposited in Crossref will not appear.
+- **Fail-safe uncertainty**: Network failures or incomplete update queries return `unknown` with a `skipped` check flag instead of reporting `clear`.
+- **Workspace-scoped cache**: Cached responses and append-only timeline logs stay inside `.retraction-watch`.
 
-## Evaluation
+## Compatibility
 
-![dsh-retraction-watch evaluation: the real test suite in this checkout — 24 tests in 4 files pass across notice mapping, status derivation, runtime/timeline, tools and the mount contract](https://raw.githubusercontent.com/PerryLink/dsh-retraction-watch/main/docs/assets/dsh-retraction-watch-demo.gif)
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**: `^22.19.0 || >=24.9.0`
+- **Peer dependencies**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
+- **Runtime dependencies**: None (zero dependencies)
 
-*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+## Extensions & Advanced Usage
 
-*Animated: the real `pnpm exec vitest run --reporter=verbose` output and the package gate (re-run 2026-11-21; the suite has 24 tests today). Every Crossref answer in the suite is scripted, so the run makes no network call.*
+- **Pair with `dsh-cite-verify` and `dsh-research-skills`**: Run `citation-audit` or `manuscript-preflight` to combine metadata resolution with Crossref retraction screening.
+- **CI integration with SARIF 2.1.0**: Pipe `retraction_report` SARIF output into code-scanning workflows to block merges containing retracted references.
 
-**24 tests** across four files: update-type mapping, notice filtering, aggregate status precedence, check construction (clear / retracted / unknown / network failure), runtime (retraction, clear with caveat, 404 → unknown, failed update query → unknown, correction, invalid DOI, re-check without an evidence conflict, no caching of a transient 5xx, polite-pool contact kept out of stored evidence), timeline change detection across three runs (the first observation is not a change), per-item batch isolation, batch cap, tool schemas/renderers, package contract.
+## FAQ
 
-Manual sample set (no benchmark is claimed for this plugin; its correctness is the Crossref contract, not a learned decision):
+**Does `clear` guarantee a paper has never been retracted?**
+No. `clear` only means Crossref currently holds no registered update notice for that DOI. Journals that have not deposited retraction notices with Crossref are outside Crossref's coverage.
 
-| Scenario | Expected | Covered by |
-|---|---|---|
-| retraction notice points at the DOI | `retracted`, check `fail` | test |
-| correction notice | `corrected`, check `warn` | test |
-| expression of concern | `concern`, check `fail` | test |
-| no notices | `clear` + absence caveat | test |
-| DOI not in Crossref | `unknown`, `not_found` skipped | test |
-| update query 5xx | `unknown`, `network_error` skipped | test |
-| status changes between runs | `changed: true`, `previousStatus` | test |
-| first observation of a DOI | `changed: false`, no `previousStatus` | test |
+**What happens if `api.crossref.org` is temporarily unreachable?**
+The tool returns `unknown` with a `skipped` check entry rather than falsely marking the reference as `clear`.
 
-## Known limitations (v0.1)
+**Why should I set `mailto` in configuration?**
+Crossref routes requests with a contact email in `mailto` to its polite pool, providing more reliable throughput during batch checks.
 
-- Retraction Watch data is not queried; Crossref-only coverage.
-- A notice published without a Crossref `update-to` link is invisible here.
-- The timeline is append-only JSONL with no compaction; prune manually for very large bibliographies.
-- No email/webhook alerts; polling must be driven by the caller.
+## Ecosystem & Interoperability
 
-## License
+`dsh-retraction-watch` emits REP evidence compatible with `dsh-research-core`, `dsh-cite-verify`, `dsh-research-skills`, and `dsh-research-report`. See the full catalog in [docs/family.md](docs/family.md).
 
-Apache-2.0. No third-party runtime code.
+## Development & License
 
-## Family & thanks
+```bash
+pnpm install
+pnpm test
+pnpm run build
+```
 
-<details>
-<summary>Expand all plugins</summary>
+Licensed under the [Apache-2.0](LICENSE) license.
 
-| Plugin | Status |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 FROZEN — see the repo README |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 RETIRED — see the repo README |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 FROZEN — see the repo README |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 FROZEN — see the repo README |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 FROZEN — see the repo README |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 FROZEN — see the repo README |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** |  |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 FROZEN — see the repo README |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 FROZEN — see the repo README |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** |  |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 FROZEN — see the repo README |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** |  |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 RETIRED — see the repo README |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 RETIRED — see the repo README |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
-
-</details>
+<!-- automd:footer -->
+<!-- /automd:footer -->

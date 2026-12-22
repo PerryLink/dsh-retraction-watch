@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-retraction-watch-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-retraction-watch generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-retraction-watch-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-retraction-watch generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-retraction-watch-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-retraction-watch terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
-    "alt": "dsh-retraction-watch real tool-result card: the retraction_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>retraction_report</code> tool result — the input is the repo's inline offline Crossref fixtures from `test/tools.spec.ts` (DOI 10.5555/cited.2020.001, retraction notice 10.5555/n.1, scripted responses) and the output is the tool's genuine retraction status check and report (retracted — the Crossref notice 10.5555/n.1 points at the DOI; retraction_report renders the Markdown table plus SARIF 2.1.0 and repeats that `clear` only means no registered notice). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "alt": "dsh-retraction-watch real tool-result card: the retraction_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine retraction status check and report",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the Web UI rendering of the retraction_report tool result — DOI 10.5555/cited.2020.001 marked retracted via Crossref notice 10.5555/n.1, rendered as Markdown table plus SARIF 2.1.0.",
     "real": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
     "captured_at": "2026-12-13T14:24:08.005Z",

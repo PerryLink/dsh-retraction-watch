@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Retraction Watch",
-    "description": "Has anything been published against the papers you cite?"
+    "title": "Retraction & Correction Watch",
+    "description": "Retraction and correction monitoring plugin for DeepSeek Harness: queries Crossref work and update notices, tracks per-DOI status in an append-only timeline, and outputs REP snapshots, Markdown, and SARIF.",
+    "detail": "Provides retraction_check, retraction_watch, and retraction_report to monitor DOIs for retractions, expressions of concern, and corrections, detect status changes over time, and emit Markdown and SARIF 2.1.0 reports."
   }
 }

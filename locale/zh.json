@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "撤稿与更正监测",
-    "description": "你引用的论文，后来有没有被撤稿或更正？Crossref 工作记录 + 已实测的 filter=updates:<doi> 查询、逐 DOI 状态、追加式时间线与 REP 证据。"
+    "description": "面向 DeepSeek Harness 的撤稿与更正监测插件：查询 Crossref 文献与更新通告，记录逐 DOI 状态与追加式变更时间线，并输出 REP 快照、Markdown 与 SARIF。",
+    "detail": "通过 retraction_check、retraction_watch 与 retraction_report 三个工具核验参考文献的撤稿、关注声明与更正通告，追踪跨次检查的状态变化，并生成结构化审阅报告。"
   }
 }
