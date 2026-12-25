@@ -9,7 +9,7 @@
 ![dsh-retraction-watch tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-retraction-watch-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · शून्य रनटाइम निर्भरताएँ
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · शून्य रनटाइम निर्भरताएँ
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -74,7 +74,7 @@ plugins:
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `^22.19.0 || >=24.9.0`
 - **Peer निर्भरताएँ**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
 - **रनटाइम निर्भरताएँ**: कोई नहीं (शून्य निर्भरताएँ)
