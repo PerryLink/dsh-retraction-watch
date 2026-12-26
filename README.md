@@ -38,7 +38,7 @@ plugins:
     mailto: "research@example.org"
 ```
 
-Run `retraction_check` on a single DOI, `retraction_watch` on a manuscript's reference list, or `retraction_report` to generate a Markdown or SARIF 2.1.0 report.
+Try a first prompt in chat: `Use retraction_check on DOI 10.1038/s41586-020-2649-2` (or run `retraction_watch` on a manuscript's reference list and export with `retraction_report`).
 
 ## Core Capabilities
 

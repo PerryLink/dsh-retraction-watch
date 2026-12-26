@@ -38,7 +38,7 @@ plugins:
     mailto: "research@example.org"
 ```
 
-使用 `retraction_check` 核查单个 DOI，使用 `retraction_watch` 批量监测参考文献列表，使用 `retraction_report` 输出 Markdown 或 SARIF 2.1.0 报告。
+安装后在对话中直接试一句：`用 retraction_check 核查 DOI 10.1038/s41586-020-2649-2 是否存在撤稿或更正通告`（批量监测参考文献可用 `retraction_watch`，导出 Markdown/SARIF 报告用 `retraction_report`）。
 
 ## 核心能力
 
