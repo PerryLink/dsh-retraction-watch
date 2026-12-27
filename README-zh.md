@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | 简体中文
+[English](README-en.md) | 简体中文
 
 **通过 Crossref 官方接口核查 DOI 的撤稿、关切声明与勘误状态，持续追踪状态变化并导出 Markdown / SARIF 报告。**
 
