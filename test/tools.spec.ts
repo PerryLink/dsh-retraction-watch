@@ -105,7 +105,7 @@ describe('package', () => {
     const pkg = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../package.json', import.meta.url), 'utf8')) as Record<string, unknown>
     expect(pkg['version']).toBe(VERSION)
     expect(pkg['author']).toBe('PerryLink contributors')
-    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
+    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, capabilities: ['tools:register'] })
     expect((pkg['dependencies'] as Record<string, unknown>)).toEqual({})
   })
 })

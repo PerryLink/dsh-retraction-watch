@@ -12,6 +12,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
+import { ALLOWED_HOSTS, createHttpClient } from './http.ts'
 import { RetractionWatchRuntime, type EvidencePort } from './runtime.ts'
 import { makeRetractionCheckTool } from './tools/retraction-check.ts'
 import { makeRetractionWatchTool } from './tools/retraction-watch.ts'
@@ -62,7 +63,30 @@ export function apply(ctx: Context, config: ConfigShape): void {
     return
   }
   const service = ctx.get('researchEvidence') as EvidencePort | undefined
-  const runtime = new RetractionWatchRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const client = fiberSignal
+    ? createHttpClient({
+        timeoutMs: resolved.timeoutMs,
+        minIntervalMs: resolved.minIntervalMs,
+        retries: resolved.retries,
+        maxRedirects: resolved.maxRedirects,
+        userAgent: resolved.userAgent,
+        allowedHosts: ALLOWED_HOSTS,
+        fetchImpl: (input, init) => {
+          const signal = init?.signal
+            ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
+                ? AbortSignal.any([init.signal, fiberSignal])
+                : fiberSignal)
+            : fiberSignal
+          return globalThis.fetch(input, { ...init, signal })
+        },
+      })
+    : undefined
+  const runtime = new RetractionWatchRuntime({
+    config: resolved,
+    ...(client === undefined ? {} : { client }),
+    ...(service === undefined ? {} : { service }),
+  })
   if (service === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; using a local core store under ${resolved.root}`)
   }
