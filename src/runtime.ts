@@ -212,8 +212,8 @@ export class RetractionWatchRuntime {
     if (this.config.cacheTtlMs <= 0) return
     try {
       const directory = path.join(this.config.root, 'cache')
-      await mkdir(directory, { recursive: true })
-      await writeFile(path.join(directory, `${sha256Hex(key)}.json`), JSON.stringify({ at: this.#now().getTime(), ...value }), 'utf8')
+      await mkdir(directory, { recursive: true, mode: 0o700 })
+      await writeFile(path.join(directory, `${sha256Hex(key)}.json`), JSON.stringify({ at: this.#now().getTime(), ...value }), { encoding: 'utf8', mode: 0o600 })
     } catch {
       // Cache failures are cache misses, never check failures.
     }
@@ -341,9 +341,9 @@ export class RetractionWatchRuntime {
       const record = await port.buildRecord({ evidenceIds: [evidence.evidenceId] })
       if (!validateRep(record).ok) throw new WatchError('STORE_ERROR', 'refusing to write an invalid REP record')
       const directory = path.join(this.config.root, 'records')
-      await mkdir(directory, { recursive: true })
+      await mkdir(directory, { recursive: true, mode: 0o700 })
       const file = path.join(directory, `${evidence.evidenceId}.rep.json`)
-      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, 'utf8')
+      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
       recordPath = file
     } catch (error) {
       if (error instanceof WatchError) throw error

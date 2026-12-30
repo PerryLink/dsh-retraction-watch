@@ -54,6 +54,7 @@ export function makeRetractionReportTool() {
         return [{ type: 'text', text: result.markdown }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args: unknown) {
       const request = args as { items?: WatchItem[] }
       const items = Array.isArray(request.items) ? request.items : []
